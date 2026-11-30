@@ -6,6 +6,8 @@ Nishant Mittal's independent portfolio for finance systems, transformation and A
 
 Published on Cloudflare Pages on 1 December 2026. No installation or sign-in is required.
 
+[![Portfolio checks](https://github.com/nishantmittal20/financial-technology-and-automations/actions/workflows/check.yml/badge.svg)](https://github.com/nishantmittal20/financial-technology-and-automations/actions/workflows/check.yml)
+
 ## Explore the work
 
 | Tool | Input to output journey | What to inspect |
@@ -60,7 +62,7 @@ Browser tests build the production assets and start an isolated static preview o
 
 Cloudflare Pages serves the built `dist/` directory without an application server. The pinned Wrangler CLI is a development dependency. After account sign-in, `npm run deploy` builds and publishes the static site. `npm run deploy:check` validates the build, Pages configuration, headers and evidence assets without publishing. [Release instructions](docs/RELEASE.md) record the verification sequence. The repository contains no deployment credentials or automatic production-deploy workflow.
 
-`main` carries the reviewed release; development branches use `codex/` names. Keep `.local/`, credentials, generated builds and test artifacts out of Git. Earlier private repositories and their history remain separate. Detailed case-study write-ups are available under [case-studies](case-studies/).
+[`main`](https://github.com/nishantmittal20/financial-technology-and-automations/tree/main) carries the reviewed release. [`codex/initial-public-release`](https://github.com/nishantmittal20/financial-technology-and-automations/tree/codex/initial-public-release) preserves the initial publication snapshot; future development branches use `codex/` names. Keep `.local/`, credentials, generated builds and test artifacts out of Git. Earlier private repositories and their history remain separate. Detailed case-study write-ups are available under [case-studies](case-studies/).
 
 ## Contribution and scope
 

@@ -11,7 +11,9 @@ The portfolio is published at [nishant-mittal-finance-tech.pages.dev](https://ni
 - Desktop and mobile live checks passed all three tools, HTML and control-packet downloads, default dark appearance and blocked chat sending.
 - No browser console errors or unexpected external/provider requests were observed. Six additional scoped axe scans on the live document, research and controls views found no violations.
 
-The hosting configuration targets static Cloudflare Pages without a server or database. `npm run deploy:check` builds and validates the actual Pages configuration, entry bundle, headers and evidence assets; it does not publish. The earlier Workers dry run below is retained as historical preparation, not the current deployment target. Hosted GitHub CI is recorded separately after the first source push.
+The hosting configuration targets static Cloudflare Pages without a server or database. `npm run deploy:check` builds and validates the actual Pages configuration, entry bundle, headers and evidence assets; it does not publish. The earlier Workers dry run below is retained as historical preparation, not the current deployment target.
+
+The [first hosted GitHub CI run](https://github.com/nishantmittal20/financial-technology-and-automations/actions/runs/46503852871) passed on Ubuntu/Node.js 24 with Playwright Chromium for source commit `1928596edca8e5447611cdb81298f329b6415c6e`. This independently completed unit tests, the production build, browser scenarios and the static Pages release validator from a fresh checkout. The README badge exposes the workflow's current status. A subsequent documentation-only publication record does not change the tested application or deployment files.
 
 ## Pre-publication controls and release candidate
 
