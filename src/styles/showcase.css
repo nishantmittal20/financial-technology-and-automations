@@ -2,9 +2,9 @@
 .prototype-card:hover { text-decoration: none; }
 .prototype-card:focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 4px; }
 .prototype-card .prototype-open { align-self: start; color: white; }
-#root:has(.home-main) { display: flex; flex-direction: column; min-height: 100svh; }
+#root:has(.home-main) { display: flex; flex-direction: column; min-height: calc(100svh / var(--interface-scale)); }
 #root:has(.home-main) .site-header { flex-shrink: 0; }
-main.home-main { display: block; width: 100%; padding-bottom: 32px; min-height: 0; }
+main.home-main { display: block; width: 100%; margin: 0 auto; padding-bottom: 32px; min-height: 0; }
 .home-main .portfolio-intro { padding: 22px 0 28px; }
 .home-main .portfolio-intro h1 { margin: 8px 0 12px; }
 .home-main .portfolio-intro > p:last-child { font-size: 1rem; }
@@ -32,7 +32,7 @@ main.home-main { display: block; width: 100%; padding-bottom: 32px; min-height: 
 .evidence-details { margin-top: 32px; border-top: 1px solid var(--portfolio-line); }
 .evidence-details p { color: var(--portfolio-muted); margin-block: 12px; font-size: 1rem; max-width: 90ch; }
 .chat-fallback { color: var(--portfolio-muted); padding: 24px; }
-.chat-workspace { background: var(--portfolio-surface); border: 1px solid var(--portfolio-line); border-radius: 14px; overflow: clip; contain: layout paint; display: flex; height: clamp(460px,calc(100svh - 270px),690px); }
+.chat-workspace { background: var(--portfolio-surface); border: 1px solid var(--portfolio-line); border-radius: 14px; overflow: clip; contain: layout paint; display: flex; height: clamp(460px,calc(100svh / var(--interface-scale) - 310px),690px); }
 .chat-main { min-width: 0; min-height: 0; width: 100%; display: flex; flex-direction: column; }
 .chat-thread-heading { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--portfolio-line); }
 .chat-thread-heading > .board-choice { flex: 1; max-width: 420px; }

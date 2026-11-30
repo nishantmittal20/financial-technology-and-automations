@@ -2,6 +2,14 @@
 
 Published-site checkpoint, 1 December 2026. Earlier source/run dates remain unchanged.
 
+## Compact desktop interface — 1 December 2026
+
+The full desktop interface uses a 67% scale above 1000 CSS pixels while browser zoom stays at 100%. This includes tool pages, tables, forms, chat and portalled menus. Viewport calculations account for the scale, and header/content alignment uses the available container width. Narrow screens and print retain their original scale; no financial logic, evidence or runtime dependency changed.
+
+The added laptop regression checks 1024, 1280 and 1440 pixel widths at a 600 pixel height: all three tools and the chat composer fit, header alignment is retained, appearance menus work and the page has no horizontal overflow. A separate 1280 × 560 screenshot at display density 1.5 was visually reviewed against the supplied reference. This is viewport/display-density testing, not a claim of manually changing browser chrome zoom or testing physical devices.
+
+Local validation passed: 32 unit tests, 59 production-browser scenarios on Edge desktop/mobile, the production build, static Pages release validation and the scoped privacy/provenance check. The desktop-only laptop test is intentionally skipped in the mobile project. Existing keyboard, reduced-motion, latest-chat, source, download and financial-control assertions remain intact, including 104 scoped axe scans with no violations. The installed Ponytail simplicity review found no unnecessary complexity.
+
 ## Live publication verification
 
 The portfolio is published at [nishant-mittal-finance-tech.pages.dev](https://nishant-mittal-finance-tech.pages.dev). The personal Pages address is the canonical public URL.

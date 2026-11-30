@@ -4,6 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --interface-scale: 1;
   --font-inter: "Inter";
   --portfolio-ink: #172338;
   --portfolio-muted: #526174;
@@ -53,6 +54,10 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 24px; }
+/* Match the compact desktop zoom reference; narrow screens retain their readable size. */
+@media screen and (min-width: 1001px) {
+  :root { --interface-scale: .67; zoom: var(--interface-scale); }
+}
 body { margin: 0; font-size: 1rem; line-height: 1.6; }
 button, input, select { font: inherit; }
 @layer base { button { color: inherit; } }
@@ -68,7 +73,7 @@ strong { font-weight: 600; }
 .ui-icon { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 .skip-link { position: fixed; left: 20px; top: -100px; padding: 10px 16px; background: var(--portfolio-surface); z-index: 100; border: 1px solid var(--portfolio-accent); border-radius: 8px; }
 .skip-link:focus { top: 12px; }
-.site-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; padding: 18px max(32px, calc((100vw - 1280px) / 2)); background: var(--portfolio-surface); border-bottom: 1px solid var(--portfolio-line); }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; padding: 18px max(32px, calc((100% - 1280px) / 2)); background: var(--portfolio-surface); border-bottom: 1px solid var(--portfolio-line); }
 .identity { display: inline-flex; gap: 12px; align-items: center; color: var(--portfolio-ink); text-decoration: none; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
 .identity:hover { text-decoration: none; }
 .monogram { width: 40px; height: 40px; flex-shrink: 0; border-radius: 9px; }
@@ -78,10 +83,10 @@ strong { font-weight: 600; }
 .appearance-choice { min-width: 115px; }
 .board-choice { min-width: 0; max-width: 100%; }
 .board-choice > button { max-width: 100%; }
-main { max-width: 1344px; margin: auto; padding: 0 32px; min-height: calc(100vh - 180px); }
+main { max-width: 1344px; margin: auto; padding: 0 32px; min-height: calc(100vh / var(--interface-scale) - 180px); }
 .portfolio-intro { padding: 48px 0 36px; }
 .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--portfolio-muted); }
-.portfolio-intro h1 { font-size: clamp(1.65rem, 3.6vw, 3rem); letter-spacing: -.055em; margin: 20px 0 22px; line-height: 1.1; }
+.portfolio-intro h1 { font-size: clamp(1.65rem, calc(3.6vw / var(--interface-scale)), 3rem); letter-spacing: -.055em; margin: 20px 0 22px; line-height: 1.1; }
 .portfolio-intro > p:last-child { color: var(--portfolio-muted); font-size: 1.125rem; }
 .title-stop { color: var(--portfolio-accent); }
 .prototype-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; padding-bottom: 48px; }
@@ -96,7 +101,7 @@ main { max-width: 1344px; margin: auto; padding: 0 32px; min-height: calc(100vh 
 .back-link { display: inline-block; font-size: .875rem; margin-bottom: 22px; }
 .demo-surface { background: var(--portfolio-surface); border: 1px solid var(--portfolio-line); border-radius: 14px; padding: 32px; }
 .demo-heading { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
-.demo-heading h1 { font-size: clamp(1.55rem,2.5vw,2rem); letter-spacing: -.035em; max-width: 730px; }
+.demo-heading h1 { font-size: clamp(1.55rem,calc(2.5vw / var(--interface-scale)),2rem); letter-spacing: -.035em; max-width: 730px; }
 .execution-mode { display: inline-flex; align-items: center; gap: 7px; font-size: .8125rem; color: var(--portfolio-muted); flex-shrink: 0; padding-top: 5px; }
 .contribution-detail { font-size: .875rem; margin-bottom: 24px; color: var(--portfolio-muted); }
 .contribution-detail summary { cursor: pointer; width: fit-content; color: var(--portfolio-accent); }
@@ -239,7 +244,7 @@ main { max-width: 1344px; margin: auto; padding: 0 32px; min-height: calc(100vh 
 .records-toolbar > .board-choice { min-width: 165px; }
 .source-inspector { scroll-margin-top: 24px; }
 .source-link .ui-icon { width: 16px; height: 16px; }
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
   .site-header { flex-wrap: wrap; }
   .site-header nav { order: 3; width: 100%; }
   .prototype-card { padding: 22px; }

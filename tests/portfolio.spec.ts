@@ -43,6 +43,27 @@ test('home presents three direct prototypes and useful navigation', async ({ pag
   await expect(page.locator('h1')).toHaveText('Validations & Workflows');
 });
 
+test('compact desktop keeps all tools and the chat composer within a laptop viewport', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Desktop density; mobile retains the separate readable layout.');
+  for (const width of [1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 600 });
+    await page.goto('/');
+    await expect(page.locator('.chat-composer-area')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const item of [...await page.locator('.prototype-card').all(), page.locator('.chat-composer-area')]) {
+      const box = await item.boundingBox();
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(600);
+    }
+    const identity = await page.locator('.identity').boundingBox();
+    const title = await page.locator('h1').boundingBox();
+    expect(Math.abs(identity!.x - title!.x)).toBeLessThan(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await choose(page, 'Appearance', 'Light');
+    await choose(page, 'Appearance', 'Dark');
+  }
+});
+
 test('document journey keeps evidence, checks and downloaded output connected', async ({ page }) => {
   const errors: string[] = [], requests: string[] = [];
   page.on('pageerror', e => errors.push(e.message));

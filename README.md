@@ -18,6 +18,8 @@ Published on Cloudflare Pages on 1 December 2026. No installation or sign-in is 
 
 The homepage places Dashboard & Tools beside Agent Chat workspace. Six authored conversations guide visitors through the examples, with citations and real local downloads. These are guided interface examples, not verbatim model transcripts. Chats open at their latest response. Dark appearance is the default; Light and System choices are available.
 
+Desktop screens above 1000 CSS pixels use a compact 67% interface scale at the browser's normal 100% zoom, across all tools and the chat workspace. Narrow screens retain their original readable scale. Browser zoom remains available.
+
 ## Evidence and execution
 
 Alphabet Inc. and Meta Platforms, Inc. are the final demonstration issuers for this release. The [evidence inventory](docs/EVIDENCE_INVENTORY.md) and [Meta review](docs/META_EVIDENCE_REVIEW.md) retain the source scope, dates and qualifications.
