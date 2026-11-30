@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nishant-mittal-finance-tech",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "pages_build_output_dir": "./dist"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "financial-technology-and-automations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:browser": "npm run build && playwright test",
+    "deploy:check": "npm run build && node scripts/check-release.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name nishant-mittal-finance-tech --branch main"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@remixicon/react": "4.9.0",
+    "react": "19.3.1",
+    "react-aria-components": "1.22.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.1"
+  }
+}

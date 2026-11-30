@@ -1,0 +1,1182 @@
+{
+  "issuer": "Alphabet Inc.",
+  "filing": "Form 8-K",
+  "filingDate": "2025-11-06",
+  "retainedRunDate": "2026-11-10",
+  "packagedDate": "2026-11-29",
+  "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm",
+  "issuerSourceUrl": "https://abc.xyz/investor/sec-filings/sec-filings-details/default.aspx?FilingId=18900811",
+  "sourcePageCount": 221,
+  "sourceItemCount": 21,
+  "originalSourceSha256": "de5f89f8da5eb4662ca04991f93efabf5278d1455bfee67a087a3f531a81082d",
+  "executionMode": "saved_results",
+  "status": "partial",
+  "totals": {
+    "USD": 17500000000,
+    "EUR": 6500000000
+  },
+  "notes": [
+    {
+      "id": "exhibit-4.2",
+      "exhibit": "4.2",
+      "currency": "EUR",
+      "principal": 1000000000,
+      "coupon": "2.375%",
+      "maturityYear": 2028,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "€1,000,000,000",
+          "valueKind": "source_literal",
+          "context": "2.375% notes due 2028; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, Euro Notes tranche paragraph, first tranche",
+          "quote": "€1,000,000,000 aggregate principal amount of 2.375% notes due 2028",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.2",
+          "value": "2.375% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.2 coupon",
+          "page": 7,
+          "locator": "Exhibit 4.2, payment promise paragraph, interest rate",
+          "quote": "at the rate of 2.375% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex42.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.2",
+          "value": "November 6, 2028",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.2 stated principal maturity",
+          "page": 7,
+          "locator": "Exhibit 4.2, payment promise paragraph, principal due date",
+          "quote": "set forth in the Schedule of Increases or Decreases in Note attached hereto) on November 6, 2028, and to pay interest thereon from November 6, 2025 or from the next preceding Interest Payment Date",
+          "excerptMethod": "native_text_excerpt_selected_during_packaging",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex42.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.3",
+      "exhibit": "4.3",
+      "currency": "EUR",
+      "principal": 1000000000,
+      "coupon": "2.875%",
+      "maturityYear": 2031,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "€1,000,000,000",
+          "valueKind": "source_literal",
+          "context": "2.875% notes due 2031; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, Euro Notes tranche paragraph, second tranche",
+          "quote": "€1,000,000,000 aggregate principal amount of 2.875% notes due 2031",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.3",
+          "value": "2.875% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.3 coupon",
+          "page": 24,
+          "locator": "Exhibit 4.3, payment promise paragraph, interest rate",
+          "quote": "at the rate of 2.875% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex43.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.3",
+          "value": "November 6, 2031",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.3 stated principal maturity",
+          "page": 24,
+          "locator": "Exhibit 4.3, payment promise paragraph, principal due date",
+          "quote": "set forth in the Schedule of Increases or Decreases in Note attached hereto) on November 6, 2031, and to pay interest thereon from November 6, 2025 or from the next preceding Interest Payment Date",
+          "excerptMethod": "native_text_excerpt_selected_during_packaging",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex43.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.4",
+      "exhibit": "4.4",
+      "currency": "EUR",
+      "principal": 1000000000,
+      "coupon": "3.125%",
+      "maturityYear": 2034,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "€1,000,000,000",
+          "valueKind": "source_literal",
+          "context": "3.125% notes due 2034; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, Euro Notes tranche paragraph, third tranche",
+          "quote": "€1,000,000,000 aggregate principal amount of 3.125% notes due 2034",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.4",
+          "value": "3.125% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.4 coupon",
+          "page": 41,
+          "locator": "Exhibit 4.4, payment promise paragraph, interest rate",
+          "quote": "at the rate of 3.125% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex44.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.4",
+          "value": "November 6, 2034",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.4 stated principal maturity",
+          "page": 41,
+          "locator": "Exhibit 4.4, payment promise paragraph, principal due date",
+          "quote": "set forth in the Schedule of Increases or Decreases in Note attached hereto) on November 6, 2034, and to pay interest thereon from November 6, 2025 or from the next preceding Interest Payment Date",
+          "excerptMethod": "native_text_excerpt_selected_during_packaging",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex44.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.5",
+      "exhibit": "4.5",
+      "currency": "EUR",
+      "principal": 1000000000,
+      "coupon": "3.500%",
+      "maturityYear": 2038,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "€1,000,000,000",
+          "valueKind": "source_literal",
+          "context": "3.500% notes due 2038; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, Euro Notes tranche paragraph, fourth tranche",
+          "quote": "€1,000,000,000 aggregate principal amount of 3.500% notes due 2038",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.5",
+          "value": "3.500% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.5 coupon",
+          "page": 58,
+          "locator": "Exhibit 4.5, payment promise paragraph, interest rate",
+          "quote": "at the rate of 3.500% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex45.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.5",
+          "value": "November 6, 2038",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.5 stated principal maturity",
+          "page": 58,
+          "locator": "Exhibit 4.5, payment promise paragraph, principal due date",
+          "quote": "set forth in the Schedule of Increases or Decreases in Note attached hereto) on November 6, 2038, and to pay interest thereon from November 6, 2025 or from the next preceding Interest Payment Date",
+          "excerptMethod": "native_text_excerpt_selected_during_packaging",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex45.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.6",
+      "exhibit": "4.6",
+      "currency": "EUR",
+      "principal": 1250000000,
+      "coupon": "4.000%",
+      "maturityYear": 2044,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "€1,250,000,000",
+          "valueKind": "source_literal",
+          "context": "4.000% notes due 2044; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, Euro Notes tranche paragraph, fifth tranche",
+          "quote": "€1,250,000,000 aggregate principal amount of 4.000% notes due 2044",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.6",
+          "value": "4.000% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.6 coupon",
+          "page": 75,
+          "locator": "Exhibit 4.6, payment promise paragraph, interest rate",
+          "quote": "at the rate of 4.000% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex46.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.6",
+          "value": "November 6, 2044",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.6 stated principal maturity",
+          "page": 75,
+          "locator": "Exhibit 4.6, payment promise paragraph, principal due date",
+          "quote": "set forth in the Schedule of Increases or Decreases in Note attached hereto) on November 6, 2044, and to pay interest thereon from November 6, 2025 or from the next preceding Interest Payment Date",
+          "excerptMethod": "native_text_excerpt_selected_during_packaging",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex46.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.7",
+      "exhibit": "4.7",
+      "currency": "EUR",
+      "principal": 1250000000,
+      "coupon": "4.375%",
+      "maturityYear": 2064,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "€1,250,000,000",
+          "valueKind": "source_literal",
+          "context": "4.375% notes due 2064; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, Euro Notes tranche paragraph, sixth tranche",
+          "quote": "€1,250,000,000 aggregate principal amount of 4.375% notes due 2064",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.7",
+          "value": "4.375% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.7 coupon",
+          "page": 92,
+          "locator": "Exhibit 4.7, payment promise paragraph, interest rate",
+          "quote": "at the rate of 4.375% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex47.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.7",
+          "value": "November 6, 2064",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.7 stated principal maturity",
+          "page": 92,
+          "locator": "Exhibit 4.7, payment promise paragraph, principal due date",
+          "quote": "set forth in the Schedule of Increases or Decreases in Note attached hereto) on November 6, 2064, and to pay interest thereon from November 6, 2025 or from the next preceding Interest Payment Date",
+          "excerptMethod": "native_text_excerpt_selected_during_packaging",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex47.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.8",
+      "exhibit": "4.8",
+      "currency": "USD",
+      "principal": 500000000,
+      "coupon": "floating rate",
+      "maturityYear": 2028,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$500,000,000",
+          "valueKind": "source_literal",
+          "context": "Floating rate notes due 2028; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, first tranche",
+          "quote": "$500,000,000 aggregate principal amount of floating rate notes due 2028",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.8",
+          "value": "Compounded SOFR (as defined on the reverse of this Security), reset quarterly, plus 0.52%",
+          "valueKind": "normalized_rate_description",
+          "context": "Exhibit 4.8 coupon; quarterly in arrears; see also the reverse-side benchmark provisions on pp. 112–118.",
+          "page": 109,
+          "locator": "Global Security, opening interest-rate terms",
+          "quote": "SOFR (as defined on the reverse of this Security), reset quarterly, plus 0.52%",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex48.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.8",
+          "value": "November 15, 2028",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.8 stated maturity.",
+          "page": 108,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2028",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex48.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.9",
+      "exhibit": "4.9",
+      "currency": "USD",
+      "principal": 1000000000,
+      "coupon": "3.875%",
+      "maturityYear": 2028,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$1,000,000,000",
+          "valueKind": "source_literal",
+          "context": "3.875% notes due 2028; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, second tranche",
+          "quote": "$1,000,000,000 aggregate principal amount of 3.875% notes due 2028",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.9",
+          "value": "3.875% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.9 coupon; semi-annual payment terms.",
+          "page": 125,
+          "locator": "Global Security, interest promise",
+          "quote": "at the rate of 3.875% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex49.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.9",
+          "value": "November 15, 2028",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.9 stated maturity.",
+          "page": 125,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2028",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex49.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.10",
+      "exhibit": "4.10",
+      "currency": "USD",
+      "principal": 2500000000,
+      "coupon": "4.100%",
+      "maturityYear": 2030,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$2,500,000,000",
+          "valueKind": "source_literal",
+          "context": "4.100% notes due 2030; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, third tranche",
+          "quote": "$2,500,000,000 aggregate principal amount of 4.100% notes due 2030",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.10",
+          "value": "4.100% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.10 coupon; semi-annual payment terms.",
+          "page": 138,
+          "locator": "Global Security, interest promise",
+          "quote": "at the rate of 4.100% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex410.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.10",
+          "value": "November 15, 2030",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.10 stated maturity.",
+          "page": 138,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2030",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex410.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.11",
+      "exhibit": "4.11",
+      "currency": "USD",
+      "principal": 1250000000,
+      "coupon": "4.375%",
+      "maturityYear": 2032,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$1,250,000,000",
+          "valueKind": "source_literal",
+          "context": "4.375% notes due 2032; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, fourth tranche",
+          "quote": "$1,250,000,000 aggregate principal amount of 4.375% notes due 2032",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.11",
+          "value": "4.375% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.11 coupon; semi-annual payment terms.",
+          "page": 152,
+          "locator": "Global Security, interest promise",
+          "quote": "at the rate of 4.375% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex411.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.11",
+          "value": "November 15, 2032",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.11 stated maturity.",
+          "page": 151,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2032",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex411.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.12",
+      "exhibit": "4.12",
+      "currency": "USD",
+      "principal": 3500000000,
+      "coupon": "4.700%",
+      "maturityYear": 2035,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$3,500,000,000",
+          "valueKind": "source_literal",
+          "context": "4.700% notes due 2035; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, fifth tranche",
+          "quote": "$3,500,000,000 aggregate principal amount of 4.700% notes due 2035",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.12",
+          "value": "4.700% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.12 coupon; semi-annual payment terms.",
+          "page": 164,
+          "locator": "Global Security, interest promise",
+          "quote": "at the rate of 4.700% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex412.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.12",
+          "value": "November 15, 2035",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.12 stated maturity.",
+          "page": 164,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2035",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex412.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.13",
+      "exhibit": "4.13",
+      "currency": "USD",
+      "principal": 2000000000,
+      "coupon": "5.350%",
+      "maturityYear": 2045,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$2,000,000,000",
+          "valueKind": "source_literal",
+          "context": "5.350% notes due 2045; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, sixth tranche",
+          "quote": "$2,000,000,000 aggregate principal amount of 5.350% notes due 2045",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.13",
+          "value": "5.350% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.13 coupon; semi-annual payment terms.",
+          "page": 177,
+          "locator": "Global Security, interest promise",
+          "quote": "at the rate of 5.350% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex413.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.13",
+          "value": "November 15, 2045",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.13 stated maturity.",
+          "page": 177,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2045",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex413.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.14",
+      "exhibit": "4.14",
+      "currency": "USD",
+      "principal": 4000000000,
+      "coupon": "5.450%",
+      "maturityYear": 2055,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$4,000,000,000",
+          "valueKind": "source_literal",
+          "context": "5.450% notes due 2055; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, seventh tranche",
+          "quote": "$4,000,000,000 aggregate principal amount of 5.450% notes due 2055",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.14",
+          "value": "5.450% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.14 coupon; semi-annual payment terms.",
+          "page": 190,
+          "locator": "Global Security, interest promise",
+          "quote": "at the rate of 5.450% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex414.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.14",
+          "value": "November 15, 2055",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.14 stated maturity.",
+          "page": 190,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2055",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex414.htm"
+        }
+      }
+    },
+    {
+      "id": "exhibit-4.15",
+      "exhibit": "4.15",
+      "currency": "USD",
+      "principal": 2750000000,
+      "coupon": "5.700%",
+      "maturityYear": 2075,
+      "fields": {
+        "principal": {
+          "fieldId": "schedule.debt.principal",
+          "sourceItemId": "filing-offering",
+          "value": "$2,750,000,000",
+          "valueKind": "source_literal",
+          "context": "5.700% notes due 2075; offering tranche amount",
+          "page": 3,
+          "locator": "Item 8.01, U.S. Notes tranche paragraph, eighth tranche",
+          "quote": "$2,750,000,000 aggregate principal amount of 5.700% notes due 2075",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115d8k.htm"
+        },
+        "coupon": {
+          "fieldId": "schedule.debt.interest_rate",
+          "sourceItemId": "exhibit-4.15",
+          "value": "5.700% per annum",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.15 coupon; semi-annual payment terms.",
+          "page": 204,
+          "locator": "Global Security, interest promise",
+          "quote": "at the rate of 5.700% per annum",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex415.htm"
+        },
+        "maturity": {
+          "fieldId": "schedule.debt.maturity_date",
+          "sourceItemId": "exhibit-4.15",
+          "value": "November 15, 2075",
+          "valueKind": "source_literal",
+          "context": "Exhibit 4.15 stated maturity.",
+          "page": 203,
+          "locator": "Global Security, principal payment promise",
+          "quote": "on November 15, 2075",
+          "excerptMethod": "retained_literal_quote",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525269979/d56115dex415.htm"
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": 1,
+      "title": "Document map",
+      "purpose": "Classify the filing and enumerate source items before extracting figures.",
+      "outcome": "All 221 physical pages had native text. The retained map inventories 21 source items.",
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "status": "completed",
+      "inputTokens": 171250,
+      "outputTokens": 16889,
+      "cachedTokens": 0,
+      "elapsedSeconds": 134.47,
+      "schemaValid": true,
+      "requestSettings": {
+        "store": false,
+        "format": "json_schema",
+        "strictSchema": true,
+        "reasoning": "medium"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Euro note disclosures",
+      "purpose": "Extract the euro-denominated offering and note terms from selected original pages.",
+      "outcome": "Structured observations retain field identities, currency, context and physical source locators.",
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "status": "completed",
+      "inputTokens": 110446,
+      "outputTokens": 24266,
+      "cachedTokens": 0,
+      "elapsedSeconds": 158.42,
+      "schemaValid": true,
+      "requestSettings": {
+        "store": false,
+        "format": "json_schema",
+        "strictSchema": true,
+        "reasoning": "medium"
+      }
+    },
+    {
+      "id": 3,
+      "title": "US note disclosures",
+      "purpose": "Extract US-dollar note terms while retaining floating-rate and certificate distinctions.",
+      "outcome": "The retained response was partial. Readable alternatives are not silently resolved.",
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "status": "completed",
+      "inputTokens": 115831,
+      "outputTokens": 19294,
+      "cachedTokens": 4886,
+      "elapsedSeconds": 134.78,
+      "schemaValid": true,
+      "requestSettings": {
+        "store": false,
+        "format": "json_schema",
+        "strictSchema": true,
+        "reasoning": "medium"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Targeted recovery",
+      "purpose": "Revisit identified omissions, including the listing grid and SOFR expression.",
+      "outcome": "The audit records 12 recovered gap groups across nine pages.",
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "status": "completed",
+      "inputTokens": 61957,
+      "outputTokens": 7651,
+      "cachedTokens": 0,
+      "elapsedSeconds": 39.31,
+      "schemaValid": true,
+      "requestSettings": {
+        "store": false,
+        "format": "json_schema",
+        "strictSchema": true,
+        "reasoning": "medium"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Clause recovery",
+      "purpose": "Retrieve named missing disclosure spans using specific source pages.",
+      "outcome": "18 named spans came from this request; 54 further spans were verified directly in native PDF text.",
+      "provider": "OpenAI",
+      "model": "gpt-6-luna",
+      "status": "completed",
+      "inputTokens": 126697,
+      "outputTokens": 12992,
+      "cachedTokens": 0,
+      "elapsedSeconds": 123.27,
+      "schemaValid": true,
+      "requestSettings": {
+        "store": false,
+        "format": "json_schema",
+        "strictSchema": true,
+        "reasoning": "medium"
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "name": "Company summary",
+      "status": "not_applicable",
+      "reason": "Reviewed the Form 8-K cover, offering narrative, note forms and legal opinions; the filing and exhibits concern a debt offering and do not describe the issuer’s business activities, customers or revenue model.",
+      "pages": [
+        1,
+        2,
+        3,
+        6,
+        221
+      ]
+    },
+    {
+      "name": "Company profile",
+      "status": "found",
+      "reason": "Issuer identity, jurisdiction, address, registration identifiers, public-company listing and officer particulars are stated on the cover/signature; issuer name and Delaware corporation status are also corroborated in Exhibits 4.2–4.15 and 5.1–5.2.",
+      "pages": [
+        1,
+        5,
+        6,
+        23,
+        40,
+        57,
+        74,
+        91,
+        108,
+        125,
+        138,
+        151,
+        164,
+        177,
+        190,
+        203,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Ownership & relationships",
+      "status": "not_applicable",
+      "reason": "Reviewed the filing cover, offering narrative, note forms and opinions; no issuer ownership, control or related-entity ownership relationship is disclosed. Trustee, underwriter and counsel roles are not ownership disclosures.",
+      "pages": [
+        1,
+        3,
+        6,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Data availability & coverage",
+      "status": "found",
+      "reason": "The exhibit index identifies an exhibit incorporated by reference and lists filed note forms and opinions; the offering description also states that its descriptions are qualified by the full exhibit texts. This is source availability/incorporation context, not a financial-data omission statement.",
+      "pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Reporting periods",
+      "status": "found",
+      "reason": "The cover states the report/event date. No fiscal reporting period is disclosed.",
+      "pages": [
+        1,
+        3,
+        7,
+        24,
+        41,
+        58,
+        75,
+        92,
+        108,
+        125,
+        138,
+        151,
+        164,
+        177,
+        190,
+        203,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Reporting basis",
+      "status": "not_applicable",
+      "reason": "The filing contains debt instrument terms and legal opinions. No financial reporting framework, reporting currency or audit status is presented.",
+      "pages": [
+        3,
+        6,
+        7,
+        8,
+        11,
+        108,
+        109,
+        112,
+        113,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221
+      ]
+    },
+    {
+      "name": "Original evidence",
+      "status": "found",
+      "reason": "Readable physical-page evidence and precise local locators are present throughout the filing and exhibits; blank assignment/authentication regions and alternative amounts are identified at page level.",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        22,
+        108,
+        113,
+        151,
+        163,
+        203,
+        215,
+        216,
+        221
+      ]
+    },
+    {
+      "name": "Financial statements",
+      "status": "not_applicable",
+      "reason": "Item 9.01(d) lists exhibits only. The supplied exhibits are note forms and legal opinions.",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "Transactions & ledgers",
+      "status": "not_applicable",
+      "reason": "Reviewed the filing, note forms and schedules. No transaction-level ledger, journal entries, debit/credit columns or ledger balances are presented; schedule grids are blank note-principal adjustment forms, not ledgers.",
+      "pages": [
+        4,
+        22,
+        39,
+        56,
+        73,
+        90,
+        107,
+        124,
+        137,
+        150,
+        163,
+        176,
+        189,
+        202,
+        215
+      ]
+    },
+    {
+      "name": "Supporting schedules",
+      "status": "found",
+      "reason": "Each global-note exhibit has a distinct increases/decreases grid with an initial principal amount and blank movement columns. Bracketed initial alternatives in the 2032 and 2075 schedules remain ambiguous and are flagged for review.",
+      "pages": [
+        22,
+        39,
+        56,
+        73,
+        90,
+        107,
+        124,
+        137,
+        150,
+        163,
+        176,
+        189,
+        202,
+        215
+      ]
+    },
+    {
+      "name": "Notes & disclosures",
+      "status": "found",
+      "reason": "Debt terms and legal qualifications are disclosed in the note-form narratives and legal opinions. The forms on pages 151 and 203 and their schedules on pages 163 and 215 retain unresolved bracketed principal alternatives; assess these as unfinalized form language, not as settled issued-note values.",
+      "pages": [
+        6,
+        11,
+        13,
+        14,
+        17,
+        108,
+        112,
+        113,
+        151,
+        163,
+        203,
+        215,
+        216,
+        218,
+        219,
+        221
+      ]
+    },
+    {
+      "name": "Business overview",
+      "status": "not_applicable",
+      "reason": "Reviewed the cover, Item 8.01, note forms and legal opinions; no description of operating model, production, delivery, resources or operational footprint is provided.",
+      "pages": [
+        1,
+        3,
+        6,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Segments & activities",
+      "status": "not_applicable",
+      "reason": "Reviewed the filing narrative, index and exhibits; no operating segments, segment definitions or segment measures are disclosed.",
+      "pages": [
+        3,
+        4,
+        6,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Products and services",
+      "status": "not_applicable",
+      "reason": "Reviewed Item 8.01 and attached note forms; securities are financing instruments in this filing, not a described issuer product/service offering with commercial product terms.",
+      "pages": [
+        3,
+        6,
+        108,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Markets and geography",
+      "status": "not_applicable",
+      "reason": "Reviewed the cover, offering disclosure and attachments; no issuer operating-market, geographic revenue or facility measures are disclosed. Named legal/payment locations are not operating-geography disclosures.",
+      "pages": [
+        1,
+        3,
+        6,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Customers & suppliers",
+      "status": "not_applicable",
+      "reason": "Reviewed offering text and note forms; underwriters, trustee, paying agent and clearing systems are identified by transaction role, but no customer/supplier relationship or concentration metric is disclosed.",
+      "pages": [
+        3,
+        6,
+        7,
+        108,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Risks & commitments",
+      "status": "found",
+      "reason": "The note forms describe payment obligations, interest terms, maturity, redemption conditions, tax gross-up exceptions, default and discharge provisions. These are instrument-specific obligations and contingencies, not issuer-wide operating-risk disclosures.",
+      "pages": [
+        3,
+        7,
+        13,
+        14,
+        17,
+        24,
+        30,
+        31,
+        108,
+        112,
+        120,
+        131,
+        144,
+        157,
+        170,
+        183,
+        196,
+        209
+      ]
+    },
+    {
+      "name": "Questions & answers",
+      "status": "not_applicable",
+      "reason": "Reviewed all filing pages and exhibits; no source question-and-answer exchange is presented.",
+      "pages": [
+        1,
+        3,
+        4,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Comparisons",
+      "status": "not_applicable",
+      "reason": "Reviewed the offering narrative and exhibits; no source-stated comparison of periods, performance or measures is made.",
+      "pages": [
+        3,
+        4,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Ratios and calculations",
+      "status": "not_applicable",
+      "reason": "Reviewed note forms and legal opinions; coupons and floating-rate conventions are instrument interest terms, not reported business ratios, gross margin, tax rates or EPS inputs defined by this topic.",
+      "pages": [
+        7,
+        109,
+        112,
+        113,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Assumptions & scenarios",
+      "status": "not_applicable",
+      "reason": "Reviewed the floating-rate provisions and all fixed-rate note forms; conditional benchmark replacement provisions define contractual mechanics, not a reported management forecast, scenario or assumption for issuer performance.",
+      "pages": [
+        108,
+        112,
+        114,
+        115,
+        116,
+        117,
+        118
+      ]
+    },
+    {
+      "name": "Gaps & limitations",
+      "status": "found",
+      "reason": "The backend records unresolved source items and verification exceptions.",
+      "pages": [
+        151,
+        163,
+        203,
+        215
+      ]
+    },
+    {
+      "name": "Conflicting information",
+      "status": "not_applicable",
+      "reason": "Reviewed the report and exhibits; no correction, restatement or amendment to previously reported financial information is disclosed.",
+      "pages": [
+        1,
+        3,
+        4,
+        216,
+        219
+      ]
+    },
+    {
+      "name": "Evidence checks",
+      "status": "not_applicable",
+      "reason": "Reviewed the filing and legal opinions; no source-reported reconciliation or verification check and outcome is presented.",
+      "pages": [
+        3,
+        4,
+        216,
+        219
+      ]
+    }
+  ],
+  "rejectedMappings": [
+    {
+      "fieldId": "reporting.period.period_end_date",
+      "value": "November 6, 2025",
+      "quote": "Date of Report (Date of earliest event reported) November 6, 2025",
+      "reason": "Period-end field rejected because the cover labels this as the report/event date.",
+      "page": 1
+    },
+    {
+      "fieldId": "financial.line.original_line_item_label",
+      "value": "Exhibit No. / Description",
+      "quote": "Exhibit No. Description",
+      "reason": "Primary statement field rejected because its source item is outside financial statement scope.",
+      "page": 4
+    }
+  ],
+  "ambiguity": {
+    "pages": [
+      151,
+      163,
+      203,
+      215
+    ],
+    "literal": "$[500,000,000]/[250,000,000]",
+    "reason": "Two note forms and their blank schedules retain alternative certificate amounts. Issuance principal is independently stated in Item 8.01; neither alternative is substituted for it."
+  },
+  "recovery": {
+    "namedGaps": 72,
+    "modelSpans": 18,
+    "nativeSpans": 54,
+    "reusedPassages": 14
+  },
+  "limits": "The benchmark checks aggregate issuance principal on filing page 3 separately from individual global note face amounts in exhibits. Source anchoring and batch outcomes do not prove exhaustive extraction of every legal clause.",
+  "packagingReview": {
+    "fieldCount": 42,
+    "literalValueCount": 41,
+    "sourceTextExcerptCount": 6,
+    "note": "41 literal values and one normalized floating-rate description retain source support. Where a retained supporting quote was not contiguous, a literal source-text excerpt was selected during portfolio packaging; the historical extraction is unchanged."
+  }
+}
