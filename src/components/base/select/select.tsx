@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
 import {
   Button as AriaButton,
@@ -112,6 +112,7 @@ export function Select<T extends object>({
   // controlled here and dismissal restored manually — the same fix as the
   // date-picker family (see utils/use-dismiss-on-outside-press.ts).
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const anchorName = '--portfolio-select-' + useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const popoverRef = useRef<HTMLElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   useDismissOnOutsidePress(isOpen, () => setIsOpen(false), [triggerRef, popoverRef]);
@@ -132,6 +133,7 @@ export function Select<T extends object>({
           {label ? <Label isRequired={isRequired}>{label}</Label> : null}
           <AriaButton
             ref={triggerRef}
+            style={{ anchorName }}
             className={cx(
               "flex w-full cursor-pointer items-center justify-between rounded-2lg",
               "border border-border-button-default bg-background-primary-default shadow-xs",
@@ -164,6 +166,8 @@ export function Select<T extends object>({
           </AriaButton>
           <AriaPopover
             ref={popoverRef}
+            style={{ positionAnchor: anchorName }}
+            shouldSkipAnimation
             isNonModal
             offset={4}
             className={cx(

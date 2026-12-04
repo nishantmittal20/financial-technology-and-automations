@@ -2,6 +2,16 @@
 
 Latest local checkpoint: 4 December 2026. Initial publication: 1 December 2026. Earlier source/run dates remain unchanged.
 
+## Tool loading, composer and selector corrections — 4 December 2026
+
+All five tool modules now load on demand, with BoardUI skeletons for document intelligence, checks, research, controls, recorded workflows and validations. Delayed-chunk checks cover busy-region semantics, non-interactive placeholders, both themes, reduced motion, heading focus, cached navigation and leaving a pending view. Saved financial calculations and downloads receive no artificial delay.
+
+The shared selector uses native CSS anchors and viewport-edge flipping, correcting the detached dropdowns at compact desktop scale. A geometry regression checks all ten selectors at 390, 768, 1000, 1001, 1280 and 1920 pixels in both themes: 120 combinations, including scrolling and dismissal. Screenshots of each selector were inspected. Menus open and close without transitions after mobile touch testing exposed moving tap targets and an interrupted exit state. The Ask Agent hint is separate from the empty input, with the caret at the start; desktop/mobile typing, clearing and both themes were checked.
+
+Regression coverage comprises 79 distinct desktop/mobile browser scenarios, with one desktop-only scenario intentionally skipped in the mobile project, and 132 scoped axe scans. The initial broad run exposed two mobile touch failures; the final stationary-menu behavior is covered by focused reruns of all eight research scenarios and the shared-selector keyboard, geometry and accessibility scenarios. Financial unit tests (32), the production build and static Pages release validator passed. The hosted workflow runs the complete suite from a fresh checkout; its current result is available through the README badge.
+
+The main entry bundle is 457.93 kB / 143.89 kB gzip, down from 574.87 kB before tool splitting; the former large-entry warning no longer appears. No runtime dependency, financial logic, source evidence, provider or database changed. The installed Ponytail simplicity review found no unnecessary complexity. Current-browser checks use Edge and hosted Chromium; physical-device, full screen-reader and actual older-browser fallback testing remain outside this run.
+
 ## Homepage clarity and BoardUI loading — 4 December 2026
 
 Dashboard cards and chat now share their top and bottom edges on desktop. The homepage uses the expertise-focused tagline, a compact Guided demo label and a composer without message counts or model/cost footer text. The redundant View output shortcut is removed; downloads and source disclosures remain available in each conversation. Sending a draft still explains that live chat and uploads are unavailable.

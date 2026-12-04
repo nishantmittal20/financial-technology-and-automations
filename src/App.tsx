@@ -1,15 +1,16 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, buttonStyles } from './components/base/buttons/button';
-import { DocumentDemo } from './components/DocumentDemo';
-import { RecordedWorkflow } from './components/RecordedWorkflow';
-import { ResearchDemo } from './components/ResearchDemo';
-import { ControlsDemo } from './components/ControlsDemo';
-import { Engineering } from './components/Engineering';
 import { Appearance } from './components/Appearance';
 import { ChatSkeleton } from './components/ChatSkeleton';
+import { ToolSkeleton } from './components/ToolSkeleton';
 import { Icon, type IconName } from './components/Icons';
 
 const ChatShowcase = lazy(() => import('./components/ChatShowcase'));
+const DocumentDemo = lazy(() => import('./components/DocumentDemo').then(module => ({ default: module.DocumentDemo })));
+const ResearchDemo = lazy(() => import('./components/ResearchDemo').then(module => ({ default: module.ResearchDemo })));
+const ControlsDemo = lazy(() => import('./components/ControlsDemo').then(module => ({ default: module.ControlsDemo })));
+const RecordedWorkflow = lazy(() => import('./components/RecordedWorkflow').then(module => ({ default: module.RecordedWorkflow })));
+const Engineering = lazy(() => import('./components/Engineering').then(module => ({ default: module.Engineering })));
 const cases: { id: string; title: string; icon: IconName; summary: string }[] = [
   { id: 'documents', title: 'Financial Document Intelligence', icon: 'document', summary: 'Extract, map and validate financial disclosures.' },
   { id: 'research', title: 'Agents for Financial Research and Reporting', icon: 'workflow', summary: 'Compare disclosures and inspect a cited financial brief.' },
@@ -20,6 +21,12 @@ function currentRoute() {
   const route = location.hash.slice(1);
   if (route === 'engineering') return 'evidence';
   return routes.includes(route) ? route : 'home';
+}
+
+function focusLoadedTool(node: HTMLDivElement | null) {
+  if (node && (document.activeElement === document.body || document.activeElement?.id === 'main')) {
+    node.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
+  }
 }
 
 export function App() {
@@ -72,11 +79,15 @@ export function App() {
       </> : <div className="prototype-page">
         <a href="#home" onClick={openTools} className="back-link">Dashboard &amp; Tools</a>
         <div className="demo-surface">
+          <Suspense key={route} fallback={<ToolSkeleton route={route} />}>
+          <div ref={focusLoadedTool}>
           {(route === 'documents' || route === 'documents/checks') && <DocumentDemo key={route} initialStep={route === 'documents/checks' ? 'checks' : 'source'} />}
           {route === 'research' && <ResearchDemo />}
           {route === 'research/recorded' && <RecordedWorkflow />}
           {route === 'controls' && <ControlsDemo />}
           {route === 'evidence' && <Engineering />}
+          </div>
+          </Suspense>
         </div>
       </div>}
     </main>

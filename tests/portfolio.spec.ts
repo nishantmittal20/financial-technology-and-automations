@@ -2,12 +2,20 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 
+async function settleMenu(page: Page) {
+  const menu = page.locator('.portfolio-select-menu');
+  await expect(menu).toBeVisible();
+  await expect(menu).not.toHaveAttribute('data-entering');
+  await menu.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished.catch(() => {}))); });
+}
+
 async function choose(page: Page, label: string, option: string) {
   const trigger = page.getByRole('button', { name: new RegExp(label) });
   await trigger.scrollIntoViewIfNeeded();
   const touch = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
   if (touch) await trigger.tap(); else await trigger.click();
   await expect(page.getByRole('listbox')).toBeVisible();
+  await settleMenu(page);
   const selection = page.getByRole('option', { name: option, exact: true });
   if (touch) await selection.tap(); else await selection.click();
   await expect(page.getByRole('listbox')).not.toBeVisible();
@@ -103,6 +111,70 @@ test('compact desktop keeps all tools and the chat composer within a laptop view
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await choose(page, 'Appearance', 'Light');
     await choose(page, 'Appearance', 'Dark');
+  }
+});
+
+for (const { route, chunk, title } of [
+  { route: 'documents', chunk: 'DocumentDemo', title: 'Financial Document Intelligence' },
+  { route: 'documents/checks', chunk: 'DocumentDemo', title: 'Financial Document Intelligence' },
+  { route: 'research', chunk: 'ResearchDemo', title: 'Agents for Financial Research and Reporting' },
+  { route: 'controls', chunk: 'ControlsDemo', title: 'Financial Workflow Automation and Controls' },
+  { route: 'research/recorded', chunk: 'RecordedWorkflow', title: 'Agents for Financial Research and Reporting' },
+  { route: 'evidence', chunk: 'Engineering', title: 'Validations & Workflows' },
+]) {
+  test(route + ' shows a BoardUI skeleton until its screen loads', async ({ page }, testInfo) => {
+    let release!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    const asset = new RegExp('/assets/' + chunk + '-[^/]+\\.js$');
+    await page.route(asset, async request => { await gate; await request.continue(); });
+    try {
+      await page.goto('/#' + route, { waitUntil: 'domcontentloaded' });
+      const loading = page.locator('.tool-skeleton[aria-busy="true"]');
+      await expect(loading).toBeVisible();
+      await expect(loading.locator('.bui-skeleton').first()).toBeVisible();
+      await expect(loading.getByRole('button')).toHaveCount(0);
+      await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeFocused();
+      for (const theme of ['Dark', 'Light']) {
+        await choose(page, 'Appearance', theme);
+        const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        expect(result.violations).toEqual([]);
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      expect(await loading.locator('.bui-skeleton').first().evaluate(element => getComputedStyle(element, '::after').display)).toBe('none');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      if (route === 'controls' || route === 'evidence') await page.screenshot({ path: '.local/tool-skeleton-' + route + '-' + testInfo.project.name + '.png', fullPage: true });
+      await page.locator('h1').focus();
+      release();
+      await expect(loading).toHaveCount(0);
+      await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeFocused();
+      await page.locator('.back-link').click();
+      await expect(page.locator('.portfolio-intro')).toBeVisible();
+      await page.evaluate(value => { location.hash = value; }, route);
+      await expect(page.locator('.demo-surface h1')).toHaveText(title);
+      await expect(loading).toHaveCount(0);
+    } finally {
+      release();
+      await page.unroute(asset);
+    }
+  });
+}
+
+test('leaving a loading tool does not replace the new page or steal focus', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const asset = /\/assets\/DocumentDemo-[^/]+\.js$/;
+  await page.route(asset, async request => { await gate; await request.continue(); });
+  try {
+    await page.goto('/#documents', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.tool-skeleton')).toBeVisible();
+    await page.locator('.back-link').click();
+    await expect(page.locator('.portfolio-intro h1')).toBeFocused();
+    release();
+    await expect(page.locator('.demo-surface')).toHaveCount(0);
+    await expect(page.locator('.portfolio-intro h1')).toBeFocused();
+  } finally {
+    release();
+    await page.unroute(asset);
   }
 });
 
@@ -252,6 +324,66 @@ test('BoardUI selectors support keyboard selection and outside dismissal', async
   await expect(page.getByRole('tab',{name:'Interest rate',exact:true})).toHaveAttribute('aria-selected','true');
 });
 
+test('every selector stays attached to its trigger across widths, themes and scroll', async ({ page }, testInfo) => {
+  test.setTimeout(240000);
+  const widths = testInfo.project.name === 'desktop' ? [1001, 1280, 1920] : [390, 768, 1000];
+  async function check(label: string, screenshot: string) {
+    const trigger = page.getByRole('button', { name: new RegExp(label) });
+    await trigger.scrollIntoViewIfNeeded();
+    await trigger.click();
+    await settleMenu(page);
+    async function attached(allowDismissed = false) {
+      const geometry = await trigger.evaluate(button => {
+        const panel = document.querySelector<HTMLElement>('.portfolio-select-menu:not([data-exiting])');
+        return panel ? { control: button.getBoundingClientRect().toJSON(), panel: panel.getBoundingClientRect().toJSON() } : null;
+      });
+      if (allowDismissed && !geometry) return;
+      expect(geometry, label + ' open menu').not.toBeNull();
+      const { control, panel } = geometry!;
+      const edge = Math.min(Math.abs(panel.x - control.x), Math.abs(panel.x + panel.width - control.x - control.width));
+      const gap = panel.y >= control.y + control.height - 1 ? panel.y - control.y - control.height : control.y - panel.y - panel.height;
+      expect(edge, label + ' horizontal anchor').toBeLessThan(2);
+      expect(gap, label + ' vertical anchor').toBeGreaterThanOrEqual(-1);
+      expect(gap, label + ' vertical gap').toBeLessThan(6);
+      expect(panel.x).toBeGreaterThanOrEqual(-1);
+      expect(panel.y).toBeGreaterThanOrEqual(-1);
+      expect(panel.x + panel.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+      expect(panel.y + panel.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
+    }
+    await attached();
+    if (screenshot) await page.screenshot({ path: screenshot });
+    await page.mouse.wheel(0, 48);
+    await attached(true);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).not.toBeVisible();
+  }
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const theme of ['Dark', 'Light']) {
+      const capture = (name: string) => width === 1280 || width === 390 ? '.local/anchored-' + width + '-' + theme.toLowerCase() + '-' + name + '.png' : '';
+      await page.goto('/');
+      await choose(page, 'Appearance', theme);
+      await check('Appearance', capture('appearance'));
+      await openChatWorkspace(page);
+      await check('Sample conversation', capture('chat'));
+      await page.goto('/#documents');
+      await check('Public example', capture('public-example'));
+      await choose(page, 'Public example', 'Meta Platforms, Inc. · Source comparison');
+      await check('Compare the earnings-release period', capture('period'));
+      await choose(page, 'Public example', 'Alphabet Inc. · Debt offering');
+      await page.getByRole('button', { name: 'Open saved result', exact: true }).click();
+      await check('Filter by currency', capture('currencies'));
+      await page.goto('/#controls');
+      await check('Debt series', capture('debt-series'));
+      await page.goto('/#research');
+      await page.getByRole('button', { name: 'Sources', exact: true }).click();
+      for (const label of ['Source document', 'Financial observation']) await check(label, capture(label.replaceAll(' ', '-')));
+      await page.getByRole('button', { name: 'Checks', exact: true }).click();
+      for (const label of ['First observation', 'Second observation']) await check(label, capture(label.replaceAll(' ', '-')));
+    }
+  }
+});
+
 test('routes and evidence states remain contained and accessible in both themes', async ({ page },testInfo) => {
   test.setTimeout(120000);
   for (const theme of ['Light','Dark']) {
@@ -280,7 +412,7 @@ test('financial review states and open selectors stay accessible across appearan
     await choose(page,'Appearance',theme);
     await page.goto('/#controls');
     await page.getByRole('button',{name:/Debt series/}).click();
-    await expect(page.locator('.portfolio-select-menu')).not.toHaveAttribute('data-entering');
+    await settleMenu(page);
     let result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     expect(result.violations,theme+' open selector').toEqual([]);
     await page.keyboard.press('Escape');
@@ -494,6 +626,28 @@ test('new chat never sends and explains the boundary for pointer and keyboard', 
   await expect(page.locator('.composer-notice')).toBeVisible();
   await expect(page.locator('.chat-message')).toHaveCount(0);
   expect(requests.every(r=>r.method==='GET'&&(r.url.startsWith('http://127.0.0.1:4173/')||r.url.startsWith('data:')))).toBe(true);
+});
+
+test('Ask Agent is a visual hint and the empty composer caret starts before it', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await openChatWorkspace(page);
+  const message = page.getByRole('textbox', { name: 'Message', exact: true });
+  const hint = page.locator('.composer-placeholder');
+  for (const theme of ['Dark', 'Light']) {
+    await choose(page, 'Appearance', theme);
+    await expect(message).toHaveValue('');
+    await expect(hint).toHaveText('Ask Agent');
+    await message.click({ position: { x: 100, y: 8 } });
+    expect(await message.evaluate(input => ({ start: (input as HTMLInputElement).selectionStart, end: (input as HTMLInputElement).selectionEnd }))).toEqual({ start: 0, end: 0 });
+    await expect(message).toBeFocused();
+    await page.locator('.agent-composer').screenshot({ path: '.local/ask-agent-' + testInfo.project.name + '-' + theme.toLowerCase() + '.png', caret: 'initial' });
+    await message.pressSequentially('Test draft');
+    await expect(message).toHaveValue('Test draft');
+    await expect(hint).toHaveCount(0);
+    await message.fill('');
+    await expect(hint).toBeVisible();
+    expect(await message.evaluate(input => (input as HTMLInputElement).selectionStart)).toBe(0);
+  }
 });
 
 test('neutral dark is the default and explicit Light and System preferences still work', async ({ page }) => {

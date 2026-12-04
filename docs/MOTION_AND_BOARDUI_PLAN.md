@@ -75,7 +75,7 @@ The following six recipes are the full initial motion scope. Exact timing remain
 
 For keyboard activation, reduced motion and rapid repeated selection, prioritise immediate state, focus and legibility. Keyboard-triggered transforms and panel travel are omitted. Keep the existing reduced-motion policy of disabling nonessential animation and smooth scrolling; do not weaken it merely to match an upstream decorative recipe.
 
-Theme changes, route changes, table filtering, source text and numerical values remain instantaneous. Financial totals do not count up, roll, shimmer or tween through intermediate values. Saved results receive no artificial delay, skeleton, spinner, streaming text or progress bar. Source previews and partial outcomes receive no celebration effects.
+Theme changes, table filtering, source text and numerical values remain instantaneous. Financial totals do not count up, roll, shimmer or tween through intermediate values. Saved results receive no artificial processing delay, spinner, streaming text or progress bar. The later owner-requested BoardUI skeletons cover genuine chat and tool code-loading boundaries only; cached routes and calculations remain immediate. Source previews and partial outcomes receive no celebration effects.
 
 ## Design language checklist
 
@@ -136,3 +136,9 @@ External publication and the broader research/workflow prototypes remain separat
 ## Subsequent owner direction on 1 December 2026
 
 The later Tools/example-workflow checkpoint supersedes the older default and layout: neutral charcoal dark is now the default, explicit Light/System preferences remain supported, the footer/Approach page are removed, and a functional Evidence hub replaces the text-heavy engineering view. The compact example workspace uses one selector and a single conversation scroller; examples open at their latest response. See VALIDATION.md for the current result.
+
+## Skeletons and anchored selectors — 4 December 2026
+
+The owner requested BoardUI loading placeholders across relevant screens. Chat, document intelligence, research, controls, recorded workflows and validations load on demand, with Skeleton/SkeletonText compositions shaped for their content. Named busy regions expose loading without fake controls, invented financial progress or minimum display timers. Finished screens restore heading focus while retaining navigation away from a pending view. Skeleton sheen respects reduced motion.
+
+The shared selector assigns a unique browser anchor to each trigger and its portalled menu. Native edge flipping keeps menus attached at compact desktop scale; React Aria still supplies selection, keyboard handling and dismissal. Menus now open and close without motion to keep touch targets stationary and avoid interrupted exit transitions. This supersedes the earlier menu-animation recipe. Browsers without native anchor positioning retain full interface scale and React Aria placement. [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-anchor) and [position fallbacks](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position-try-fallbacks) document the native behavior. No position observers or added runtime dependencies are used.

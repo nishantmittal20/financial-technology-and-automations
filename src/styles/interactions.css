@@ -39,13 +39,22 @@
 .portfolio-select-trigger > [data-react-aria-pressable] { min-width: 0; }
 .portfolio-select-trigger [class~="truncate"] { white-space: normal; overflow-wrap: anywhere; }
 .portfolio-select-menu {
-  transition-property: opacity, scale;
-  transition-duration: var(--portfolio-motion-fast);
-  transition-timing-function: var(--portfolio-ease-out);
+  transition: none;
   filter: none;
 }
-.portfolio-select-menu[data-entering], .portfolio-select-menu[data-exiting] { scale: 0.98; }
-html:has([data-focus-visible]) .portfolio-select-menu { transition: none; scale: 1; }
+/* Browser anchors keep portalled menus in the trigger's coordinate system,
+   including the compact desktop zoom. React Aria retains listbox behaviour. */
+@supports (position-anchor: --portfolio-select) {
+  .portfolio-select-menu {
+    position: fixed !important;
+    inset: auto !important;
+    position-area: bottom span-right;
+    justify-self: start;
+    margin: 4px 0 0;
+    min-width: anchor-size(width);
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
 .portfolio-search { flex: 1; min-width: 0; }
 .portfolio-search input { font-size: 1rem; }
 .portfolio-search input::-webkit-search-cancel-button { appearance: none; }
@@ -124,5 +133,4 @@ html:has([data-focus-visible]) .portfolio-select-menu { transition: none; scale:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
   .button-press-motion:active:not(:disabled):not([aria-disabled="true"]) { transform: none; }
-  .portfolio-select-menu[data-entering], .portfolio-select-menu[data-exiting] { scale: 1; }
 }

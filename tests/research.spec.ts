@@ -8,6 +8,9 @@ async function choose(page: Page, label: string, value: string) {
   const touch = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
   if (touch) await trigger.tap(); else await trigger.click();
   await expect(page.getByRole('listbox')).toBeVisible();
+  const menu = page.locator('.portfolio-select-menu');
+  await expect(menu).not.toHaveAttribute('data-entering');
+  await menu.evaluate(async element => { await Promise.all(element.getAnimations().map(animation => animation.finished.catch(() => {}))); });
   const option = page.getByRole('option', { name: value, exact: true });
   if (touch) await option.tap(); else await option.click();
   await expect(page.getByRole('listbox')).not.toBeVisible();
