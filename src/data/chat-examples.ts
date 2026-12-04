@@ -1,7 +1,7 @@
 import { evidence } from '../lib/evidence';
 import { metaSources } from './meta';
 
-export const demoNotice = 'Demonstration only: live API execution and multi-model routing are disabled to prevent misuse and control costs.';
+export const demoNotice = 'This is a guided demonstration. Choose an example to explore its sources and downloads; live chat and uploads are unavailable.';
 export type ChatExample = {
   id: string; title: string; category: string; mode: string; prompt: string; followup: string;
   plan: string[]; answer: string; qualification: string; chart: 'debt' | 'periods' | 'controls' | 'exceptions' | 'usage' | 'review';

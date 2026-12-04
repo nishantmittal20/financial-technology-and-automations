@@ -6,6 +6,7 @@ import { ResearchDemo } from './components/ResearchDemo';
 import { ControlsDemo } from './components/ControlsDemo';
 import { Engineering } from './components/Engineering';
 import { Appearance } from './components/Appearance';
+import { ChatSkeleton } from './components/ChatSkeleton';
 import { Icon, type IconName } from './components/Icons';
 
 const ChatShowcase = lazy(() => import('./components/ChatShowcase'));
@@ -52,7 +53,7 @@ export function App() {
       {route === 'home' ? <>
         <section className="portfolio-intro">
           <h1 tabIndex={-1}>Financial Technology and Automations<span className="title-stop">.</span></h1>
-          <p>Finance judgement, supported by evidence.</p>
+          <p>Finance, analytics and automation expertise.</p>
         </section>
         <div className="home-view-switch" role="group" aria-label="Home workspace view"><Button variant={homePane === 'cases' ? 'primary' : 'secondary'} onClick={() => setHomePane('cases')} aria-pressed={homePane === 'cases'}>Dashboard &amp; Tools</Button><Button variant={homePane === 'chat' ? 'primary' : 'secondary'} onClick={() => setHomePane('chat')} aria-pressed={homePane === 'chat'}>Agent Chat workspace</Button></div>
         <div className="home-panes">
@@ -66,7 +67,7 @@ export function App() {
           </a>)}
         </section>
         </div>
-        <div className="home-chat-pane"><Suspense fallback={<p className="chat-fallback">Opening the demonstration workspace…</p>}><ChatShowcase view={homePane} /></Suspense></div>
+        <div className="home-chat-pane"><Suspense fallback={<ChatSkeleton />}><ChatShowcase view={homePane} /></Suspense></div>
         </div>
       </> : <div className="prototype-page">
         <a href="#home" onClick={openTools} className="back-link">Dashboard &amp; Tools</a>

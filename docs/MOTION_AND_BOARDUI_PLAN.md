@@ -1,5 +1,9 @@
 # Motion and BoardUI Refinement Plan
 
+## Loading-state follow-up — 4 December 2026
+
+The chat's lazy-code boundary now uses the actual BoardUI Free `Skeleton` and `SkeletonText` components plus their matching sheen CSS from the same pinned revision, `c87984b6bb7cb691a1cd560e9ae2a75a7ffb6c89`. Existing MIT notices cover these source files. No package or provider integration was added. The fallback reserves the finished pane's geometry, hides decorative placeholders from assistive technology and marks the named region busy. Reduced motion removes the sheen sweep. The other tools render local data synchronously, so they do not introduce artificial loading states. Financial pending-review and invalid-input messages remain meaningful feedback.
+
 Recorded 30 November 2026. **Approved and implemented locally.** The owner approved this plan with “Approved, Implement.” V1 remains the retained comparison checkpoint. Current verification is recorded in [VALIDATION.md](VALIDATION.md).
 
 ## Intended result

@@ -34,7 +34,6 @@ export default function ChatShowcase({ view }: { view: 'cases' | 'chat' }) {
   const [downloadStatus, setDownloadStatus] = useState('');
   const thread = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
-  const artifact = useRef<HTMLDivElement>(null);
   const example = chatExamples.find(chat => chat.id === selectedId);
 
   useLayoutEffect(() => {
@@ -48,13 +47,13 @@ export default function ChatShowcase({ view }: { view: 'cases' | 'chat' }) {
   }
 
   return <section className="chat-showcase" aria-labelledby="chat-showcase-title">
-    <div className="showcase-heading"><div><p className="eyebrow">Explore the interface</p><h2 id="chat-showcase-title">Agent Chat workspace</h2></div><span>6 examples</span></div>
+    <div className="showcase-heading"><h2 id="chat-showcase-title">Agent Chat workspace</h2></div>
     <div className="chat-workspace">
       <div className="chat-main">
         <header className="chat-thread-heading">
           <h3 ref={title} tabIndex={-1} className="sr-only">{example?.title ?? 'New chat'}</h3>
           <Choice label="Sample conversation" size="sm" value={selectedId ?? 'new'} onChange={id => select(id === 'new' ? null : id)} options={[{value: 'new', label: 'New chat'}, ...chatExamples.map(chat => ({value: chat.id, label: chat.title}))]} />
-          <div className="thread-actions"><Button variant="secondary" size="small" leadingIcon={RiAddLine} onClick={() => select(null)}>New chat</Button>{example && <Button variant="ghost" size="small" onClick={() => { artifact.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' }); artifact.current?.focus({ preventScroll: true }); }}>View output</Button>}</div>
+          <div className="thread-actions"><span className="chat-demo-label" id="chat-demo-notice">Guided demo<span className="sr-only">. Reviewed examples; live AI execution is disabled.</span></span><Button variant="secondary" size="small" leadingIcon={RiAddLine} onClick={() => select(null)}>New chat</Button></div>
         </header>
         <div className="chat-thread" ref={thread} role="region" aria-label="Example conversation" tabIndex={0}>
           {example ? <>
@@ -65,16 +64,15 @@ export default function ChatShowcase({ view }: { view: 'cases' | 'chat' }) {
             <article className="chat-message assistant"><span className="message-author">{example.id === 'api' ? 'Guide to retained model evidence' : 'Portfolio guide'}</span><p>{example.answer} <a className="inline-citation" href={example.sources[0].url} target={example.sources[0].url.startsWith('#') ? undefined : '_blank'} rel="noreferrer" aria-label={'Source 1: ' + example.sources[0].title}>[1]</a></p><Infographic example={example} /><div className="chat-qualification">{example.qualification}</div></article>
             {example.id === 'periods' && <ButtonLink variant="secondary" size="small" href="#research">Open financial brief</ButtonLink>}
             <article className="chat-message user"><span className="message-author">Deliverable request</span><p>Package the findings with the source references and the remaining limitations.</p></article>
-            <article className="chat-message assistant"><span className="message-author">Portfolio guide</span><p>The example deliverable is available below. Its contents are assembled locally from this reviewed selection.</p><div className="chat-artifact" ref={artifact} tabIndex={-1}><RiFileTextLine aria-hidden="true" /><div><strong>{example.deliverable.title}</strong><small>{example.deliverable.filename}</small></div><Button variant="secondary" size="small" leadingIcon={RiDownloadLine} onClick={() => { downloadDeliverable(example); setDownloadStatus('Download requested: ' + example.deliverable.filename); }}>Download</Button></div>
+            <article className="chat-message assistant"><span className="message-author">Portfolio guide</span><p>The example deliverable is available below. Its contents are assembled locally from this reviewed selection.</p><div className="chat-artifact"><RiFileTextLine aria-hidden="true" /><div><strong>{example.deliverable.title}</strong><small>{example.deliverable.filename}</small></div><Button variant="secondary" size="small" leadingIcon={RiDownloadLine} onClick={() => { downloadDeliverable(example); setDownloadStatus('Download requested: ' + example.deliverable.filename); }}>Download</Button></div>
               <Disclosure title={'Sources & citations · ' + example.sources.length} headingLevel={4}><ol className="chat-sources">{example.sources.map((source, index) => <li key={source.title}><a href={source.url} target={source.url.startsWith('#') ? undefined : '_blank'} rel="noreferrer">[{index + 1}] {source.title}</a><p>{source.locator}</p></li>)}</ol></Disclosure>
               <div role="status" className={downloadStatus ? 'chat-download-status' : 'sr-only'}>{downloadStatus}</div>
             </article>
-          </> : <div className="new-chat-empty"><RiChat3Line aria-hidden="true" /><h4>Your next finance workflow</h4><p>Explore the six examples to inspect source citations, model-run evidence and deliverables.</p><Button variant="secondary" onClick={() => select(chatExamples[0].id)}>Explore an example</Button></div>}
+          </> : <div className="new-chat-empty"><RiChat3Line aria-hidden="true" /><h4>Your next finance workflow</h4><p>Choose a guided example to inspect source citations, model-run evidence and deliverables.</p><Button variant="secondary" onClick={() => select(chatExamples[0].id)}>Explore an example</Button></div>}
         </div>
         <div className="chat-composer-area" onKeyDown={event => { if (event.key === 'Escape') setNotice(false); }}>
           {notice && <div className="composer-notice" role="status"><p>{demoNotice}</p><button aria-label="Dismiss demonstration notice" onClick={() => setNotice(false)}><RiCloseLine className="ui-icon" aria-hidden="true" /></button></div>}
-          <AgentComposer value={draft} onValueChange={setDraft} onSubmit={() => setNotice(true)} onNotice={() => setNotice(true)} messageCount={example ? 6 : 0} model={example?.recordedModel} noticeId="chat-demo-notice" />
-          <p id="chat-demo-notice" className="chat-demo-notice">{demoNotice}</p>
+          <AgentComposer value={draft} onValueChange={setDraft} onSubmit={() => setNotice(true)} onNotice={() => setNotice(true)} noticeId="chat-demo-notice" />
         </div>
       </div>
     </div>

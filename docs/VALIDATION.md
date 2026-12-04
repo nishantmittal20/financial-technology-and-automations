@@ -1,6 +1,14 @@
 # Local portfolio validation
 
-Published-site checkpoint, 1 December 2026. Earlier source/run dates remain unchanged.
+Latest local checkpoint: 4 December 2026. Initial publication: 1 December 2026. Earlier source/run dates remain unchanged.
+
+## Homepage clarity and BoardUI loading — 4 December 2026
+
+Dashboard cards and chat now share their top and bottom edges on desktop. The homepage uses the expertise-focused tagline, a compact Guided demo label and a composer without message counts or model/cost footer text. The redundant View output shortcut is removed; downloads and source disclosures remain available in each conversation. Sending a draft still explains that live chat and uploads are unavailable.
+
+The lazy chat boundary uses the pinned BoardUI Skeleton and SkeletonText source with matching sheen CSS. A delayed-chunk browser check verifies the placeholder, busy-region semantics, non-interactive loading content, both themes, reduced motion and unchanged pane position/height when the chat arrives. Other tools use local data and do not introduce artificial loading delays.
+
+Local checks passed: 32 unit tests, production build, static Pages release validation and 61 Edge browser scenarios, with the desktop-only laptop scenario intentionally skipped in mobile. The suite includes 108 scoped axe scans with no violations. Desktop geometry at 1024, 1280 and 1440 pixels by 600 pixels showed matching pane edges; 390-pixel mobile checks found no horizontal overflow. Screenshots of the finished interface and delayed-loading state were inspected in both themes. The installed Ponytail simplicity review found no unnecessary complexity. The existing main-bundle size advisory remains; no runtime dependency, financial logic, source evidence, provider or database changed. Physical-device and full screen-reader testing remain outside this run.
 
 ## Compact desktop interface — 1 December 2026
 

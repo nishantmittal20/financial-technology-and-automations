@@ -29,6 +29,8 @@ async function inViewport(page: Page, selector: string) {
 test('home presents three direct prototypes and useful navigation', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('link', {name:'Open tool'})).toHaveCount(3);
+  await expect(page.getByText('Finance, analytics and automation expertise.', {exact:true})).toBeVisible();
+  await expect(page.getByRole('button', {name:'View output',exact:true})).toHaveCount(0);
   await page.getByRole('link',{name:'Validations & Workflows',exact:true}).click();
   await expect(page.locator('h1')).toHaveText('Validations & Workflows');
   await inViewport(page, 'h1');
@@ -43,6 +45,40 @@ test('home presents three direct prototypes and useful navigation', async ({ pag
   await expect(page.locator('h1')).toHaveText('Validations & Workflows');
 });
 
+test('chat loading uses BoardUI skeletons without shifting the pane', async ({ page }, testInfo) => {
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  const chunk = /\/assets\/ChatShowcase-[^/]+\.js$/;
+  await page.route(chunk, async route => { await gate; await route.continue(); });
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    if (page.viewportSize()!.width <= 1000) await page.getByRole('button', { name: 'Agent Chat workspace', exact: true }).click();
+    const loading = page.locator('.chat-showcase[aria-busy="true"]');
+    await expect(loading).toBeVisible();
+    await expect(loading.locator('.bui-skeleton').first()).toBeVisible();
+    await expect(page.getByText('Opening the demonstration workspace…', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toHaveCount(0);
+    for (const theme of ['Dark', 'Light']) {
+      await choose(page, 'Appearance', theme);
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(result.violations).toEqual([]);
+      await page.screenshot({ path: '.local/skeleton-' + testInfo.project.name + '-' + theme.toLowerCase() + '.png', fullPage: true });
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect(await loading.locator('.bui-skeleton').first().evaluate(element => getComputedStyle(element, '::after').display)).toBe('none');
+    const before = await page.locator('.chat-workspace').boundingBox();
+    release();
+    await expect(loading).toHaveCount(0);
+    await expect(page.getByRole('textbox', { name: 'Message', exact: true })).toBeVisible();
+    const after = await page.locator('.chat-workspace').boundingBox();
+    expect(Math.abs(before!.y - after!.y)).toBeLessThan(2);
+    expect(Math.abs(before!.height - after!.height)).toBeLessThan(2);
+  } finally {
+    release();
+    await page.unroute(chunk);
+  }
+});
+
 test('compact desktop keeps all tools and the chat composer within a laptop viewport', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Desktop density; mobile retains the separate readable layout.');
   for (const width of [1024, 1280, 1440]) {
@@ -50,6 +86,12 @@ test('compact desktop keeps all tools and the chat composer within a laptop view
     await page.goto('/');
     await expect(page.locator('.chat-composer-area')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
+    const tools = await page.locator('.prototype-grid').boundingBox();
+    const chat = await page.locator('.chat-workspace').boundingBox();
+    expect(Math.abs(tools!.y - chat!.y)).toBeLessThan(2);
+    expect(Math.abs(tools!.y + tools!.height - chat!.y - chat!.height)).toBeLessThan(2);
+    await expect(page.locator('.chat-demo-label')).toContainText('Guided demo');
+    await expect(page.locator('.chat-composer-area')).not.toContainText(/example messages|Retained workflow|control costs/);
     for (const item of [...await page.locator('.prototype-card').all(), page.locator('.chat-composer-area')]) {
       const box = await item.boundingBox();
       expect(box!.y).toBeGreaterThanOrEqual(0);
@@ -421,7 +463,6 @@ test('six sample chats provide citations and meaningful downloadable deliverable
     await choose(page,'Sample conversation',sample.name);
     await expect(page.locator('.chat-message')).toHaveCount(6);
     await expect(page.locator('.chat-provenance')).toContainText('Authored walkthrough');
-    await page.getByRole('button',{name:'View output',exact:true}).click();
     const event=page.waitForEvent('download');
     await page.getByRole('button',{name:'Download',exact:true}).click();
     const file=await event;
@@ -444,7 +485,7 @@ test('new chat never sends and explains the boundary for pointer and keyboard', 
   const message=page.getByRole('textbox',{name:'Message',exact:true});
   await message.fill('Please run a fresh analysis');
   await page.getByRole('button',{name:'Send message',exact:true}).click();
-  await expect(page.locator('.composer-notice')).toContainText('disabled to prevent misuse and control costs');
+  await expect(page.locator('.composer-notice')).toContainText('live chat and uploads are unavailable');
   await expect(page.locator('.chat-message')).toHaveCount(0);
   await expect(message).toHaveValue('Please run a fresh analysis');
   await page.getByRole('button',{name:'Dismiss demonstration notice'}).click();
@@ -476,7 +517,7 @@ test('chat examples, charts and blocked composer are accessible in both themes',
     await openChatWorkspace(page);
     for(const name of ['From filing to debt register','Two sources, one financial fact','A one-cent change, a blocked export','Handle ambiguity without guessing','Inspect an actual model workflow','A multi-model research handoff']) {
       await choose(page,'Sample conversation',name);
-      await page.getByRole('button',{name:'View output',exact:true}).click();
+      await expect(page.getByRole('button',{name:'Download',exact:true})).toBeInViewport();
       const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
       expect(result.violations,theme+' '+name+' '+JSON.stringify(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})))).toEqual([]);
     }
