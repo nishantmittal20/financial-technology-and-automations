@@ -28,10 +28,10 @@ async function review(page: Page, currency: 'EUR' | 'USD') {
 }
 
 async function inViewport(page: Page, selector: string) {
-  const box = await page.locator(selector).boundingBox();
-  expect(box).not.toBeNull();
-  expect(box!.y).toBeGreaterThanOrEqual(0);
-  expect(box!.y).toBeLessThan(page.viewportSize()!.height);
+  await expect.poll(async () => {
+    const box = await page.locator(selector).boundingBox();
+    return box !== null && box.y >= 0 && box.y < page.viewportSize()!.height;
+  }).toBe(true);
 }
 
 test('home presents three direct prototypes and useful navigation', async ({ page }) => {
@@ -83,7 +83,7 @@ test('chat loading uses BoardUI skeletons without shifting the pane', async ({ p
     expect(Math.abs(before!.height - after!.height)).toBeLessThan(2);
   } finally {
     release();
-    await page.unroute(chunk);
+    await page.unrouteAll({ behavior: 'wait' });
   }
 });
 
@@ -154,7 +154,7 @@ for (const { route, chunk, title } of [
       await expect(loading).toHaveCount(0);
     } finally {
       release();
-      await page.unroute(asset);
+      await page.unrouteAll({ behavior: 'wait' });
     }
   });
 }
@@ -174,7 +174,7 @@ test('leaving a loading tool does not replace the new page or steal focus', asyn
     await expect(page.locator('.portfolio-intro h1')).toBeFocused();
   } finally {
     release();
-    await page.unroute(asset);
+    await page.unrouteAll({ behavior: 'wait' });
   }
 });
 
@@ -273,6 +273,7 @@ test('appearance follows system and persists an explicit choice before load', as
   await page.goto('/');
   await expect(page.locator('html')).toHaveClass('dark');
   await choose(page,'Appearance','Light');
+  expect(await page.locator('.prototype-card, .appearance-choice button').evaluateAll(elements => elements.flatMap(element => element.getAnimations()).some(animation => animation instanceof CSSTransition && /color/.test(animation.transitionProperty)))).toBe(false);
   await expect(page.locator('html')).not.toHaveClass('dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-appearance','light');

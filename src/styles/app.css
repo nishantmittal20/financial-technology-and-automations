@@ -54,6 +54,7 @@
   --color-border-button-default: var(--portfolio-line);
 }
 * { box-sizing: border-box; }
+.theme-changing *, .theme-changing *::before, .theme-changing *::after { transition: none !important; animation: none !important; }
 html { scroll-padding-top: 24px; }
 /* Match the compact desktop zoom reference; narrow screens retain their readable size. */
 @media screen and (min-width: 1001px) {
