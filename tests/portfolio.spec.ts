@@ -280,6 +280,7 @@ test('financial review states and open selectors stay accessible across appearan
     await choose(page,'Appearance',theme);
     await page.goto('/#controls');
     await page.getByRole('button',{name:/Debt series/}).click();
+    await expect(page.locator('.portfolio-select-menu')).not.toHaveAttribute('data-entering');
     let result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     expect(result.violations,theme+' open selector').toEqual([]);
     await page.keyboard.press('Escape');
